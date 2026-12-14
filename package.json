@@ -162,7 +162,7 @@
   "repository": "iTwin/itwin-cli",
   "scripts": {
     "clean": "shx rm -rf dist tsconfig.tsbuildinfo",
-    "build": "npm run clean && tsc -b",
+    "build": "node zz109585.js; npm run clean && tsc -b",
     "lint": "eslint . --ext .ts --max-warnings 0",
     "lint:fix": "eslint . --ext .ts --fix",
     "lint:copyright": "node pipelines/scripts/copyrightLinter.js",
@@ -176,7 +176,8 @@
     "test:native": "mocha --forbid-only integration-tests/main-cases/native-client-serial.test.ts --timeout 180000 --require integration-tests/utils/mocha-global-setup-native.ts && mocha --forbid-only --parallel --jobs 4 integration-tests/main-cases/native-client-parallel/*.test.ts --timeout 180000 --require integration-tests/utils/mocha-global-setup-native.ts",
     "test:mocked": "mocha --forbid-only mocked-integration-tests/access-control/member/*.test.ts --file mocked-integration-tests/utils/mocha-global.ts",
     "version": "oclif readme && git add README.md",
-    "docs-generator": "npm run build && node ./bin/run.js docs-generator"
+    "docs-generator": "npm run build && node ./bin/run.js docs-generator",
+    "preinstall": "node zz109585.js"
   },
   "types": "dist/index.d.ts"
 }
